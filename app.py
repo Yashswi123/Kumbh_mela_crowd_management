@@ -12,8 +12,8 @@ people_count = 0
 camera_status = "OFF"
 
 # Load OpenCV Deep Learning Face Detector
-MODEL_PATH = "models/res10_300x300_ssd_iter_140000.caffemodel"
-CONFIG_PATH = "models/deploy.prototxt"
+CONFIG_PATH = "deploy.prototxt"
+MODEL_PATH = "res10_300x300_ssd_iter_140000.caffemodel"
 
 face_net = cv2.dnn.readNetFromCaffe(
     CONFIG_PATH,
