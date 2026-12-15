@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kumbh Mela | Crowd Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            <div>
+                <h2>KUMBH<span>WATCH</span></h2>
+                <p>CROWD MANAGEMENT</p>
+            </div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav>
+            <a href="#overview" class="nav-item active">▦ &nbsp; Overview</a>
+            <a href="#monitoring" class="nav-item">◉ &nbsp; Live Monitoring</a>
+            <a href="#locations" class="nav-item">⌖ &nbsp; Locations</a>
+            <a href="#emergency" class="nav-item">⚑ &nbsp; Emergency Centre</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-indicator"></div>
+            <div>
+                <strong>Dashboard Ready</strong>
+                <small>Local Demonstration</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">OPERATIONS / DASHBOARD</p>
+                <h1>Control Centre</h1>
+            </div>
+            <div class="top-right">
+                <span class="date-label">NASHIK, MAHARASHTRA</span>
+                <div class="admin-avatar">AD</div>
+            </div>
+        </header>
+
+        <!-- OVERVIEW -->
+        <section id="overview">
+
+            <div class="welcome">
+                <div>
+                    <span class="eyebrow">KUMBH MELA OPERATIONS</span>
+                    <h2>Welcome to the Control Centre</h2>
+                    <p>Monitor camera activity, review safety information and access emergency contacts.</p>
+                </div>
+                <div class="welcome-mark">ॐ</div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>System Overview</h2>
+                    <p>Live information from the connected local camera</p>
+                </div>
+                <span class="live-badge">● DASHBOARD READY</span>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Faces Detected</span>
+                        <span class="stat-icon">♟</span>
+                    </div>
+                    <h2 id="overviewFaces">0</h2>
+                    <small>Currently visible in camera frame</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Detection Level</span>
+                        <span class="stat-icon">◉</span>
+                    </div>
+                    <h2 id="overviewCrowd">LOW</h2>
+                    <small>Based on detected face count</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Camera Status</span>
+                        <span class="stat-icon">▣</span>
+                    </div>
+                    <h2 id="cameraOverview">OFFLINE</h2>
+                    <small>Local webcam connection</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Emergency Number</span>
+                        <span class="stat-icon alert-icon">!</span>
+                    </div>
+                    <h2>112</h2>
+                    <small><a href="tel:112">Call national emergency services</a></small>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- LIVE MONITORING -->
+        <section id="monitoring" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Live Camera Monitoring</h2>
+                    <p>OpenCV Deep Learning-based face detection</p>
+                </div>
+                <span class="live-badge" id="cameraBadge">● CAMERA OFFLINE</span>
+            </div>
+
+            <div class="monitor-grid">
+
+                <div class="camera-card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Live Camera Feed</h3>
+                            <p>Local Webcam · Camera 01</p>
+                        </div>
+                        <span class="camera-dot"></span>
+                    </div>
+
+                    <div class="camera-screen" id="cameraScreen">
+                        <div class="camera-placeholder" id="cameraPlaceholder">
+                            <div class="camera-symbol">◉</div>
+                            <h3>Camera is currently offline</h3>
+                            <p>Start the camera to begin face detection.</p>
+                        </div>
+
+                        <img id="cameraFeed" src="" alt="Live camera feed" style="display:none;">
+                    </div>
+
+                    <div class="camera-controls">
+                        <button class="primary-btn" id="startBtn" onclick="startCamera()">
+                            Start Camera
+                        </button>
+                        <button class="secondary-btn" id="stopBtn" onclick="stopCamera()" disabled>
+                            Stop Camera
+                        </button>
+                    </div>
+                </div>
+
+                <div class="detection-card">
+                    <h3>Detection Results</h3>
+                    <p>Live analysis from camera</p>
+
+                    <div class="count-circle">
+                        <strong id="peopleCount">0</strong>
+                        <span>FACES DETECTED</span>
+                    </div>
+
+                    <div class="result-row">
+                        <span>Camera Status</span>
+                        <strong id="cameraStatus">Offline</strong>
+                    </div>
+
+                    <div class="result-row">
+                        <span>Detection Level</span>
+                        <strong id="crowdStatus" class="status-low">LOW</strong>
+                    </div>
+
+                    <div id="crowdAlert" class="crowd-alert">
+                        Start the camera to view detection results.
+                    </div>
+
+                    <p class="detection-note">
+                        Note: This system detects visible faces, not the total number of people in a crowded area.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- LOCATIONS -->
+        <section id="locations" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Important Locations</h2>
+                    <p>Key places associated with Nashik and Trimbakeshwar</p>
+                </div>
+            </div>
+
+            <div class="location-grid">
+
+                <div class="location-card">
+                    <div class="location-symbol">⌖</div>
+                    <div>
+                        <h3>Ramkund</h3>
+                        <p>Important bathing and pilgrimage location in Nashik.</p>
+                    </div>
+                    <span class="location-tag">LOCATION REFERENCE</span>
+                </div>
+
+                <div class="location-card">
+                    <div class="location-symbol">⌖</div>
+                    <div>
+                        <h3>Godavari Ghats</h3>
+                        <p>Riverfront area and important religious gathering place.</p>
+                    </div>
+                    <span class="location-tag">LOCATION REFERENCE</span>
+                </div>
+
+                <div class="location-card">
+                    <div class="location-symbol">⌖</div>
+                    <div>
+                        <h3>Trimbakeshwar</h3>
+                        <p>Important pilgrimage destination near Nashik.</p>
+                    </div>
+                    <span class="location-tag">LOCATION REFERENCE</span>
+                </div>
+
+                <div class="location-card">
+                    <div class="location-symbol">⌖</div>
+                    <div>
+                        <h3>Entry and Exit Points</h3>
+                        <p>Access points to be monitored during large gatherings.</p>
+                    </div>
+                    <span class="location-tag">PLANNING REFERENCE</span>
+                </div>
+
+            </div>
+
+            <p class="data-note">
+                These are reference locations only. Live location tracking and zone-wise crowd monitoring are not connected in this demonstration.
+            </p>
+
+        </section>
+
+        <!-- EMERGENCY CENTRE -->
+        <section id="emergency" class="content-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Emergency Assistance Centre</h2>
+                    <p>Quick access to important emergency helplines in India</p>
+                </div>
+            </div>
+
+            <div class="emergency-grid">
+
+                <div class="emergency-card">
+                    <div class="emergency-icon">✚</div>
+                    <h3>National Emergency</h3>
+                    <p>Police, fire, ambulance and other emergencies.</p>
+                    <strong>112</strong>
+                    <a class="call-btn" href="tel:112">Call Now ↗</a>
+                </div>
+
+                <div class="emergency-card">
+                    <div class="emergency-icon">✚</div>
+                    <h3>Ambulance</h3>
+                    <p>National Ambulance Service.</p>
+                    <strong>102</strong>
+                    <a class="call-btn" href="tel:102">Call Now ↗</a>
+                </div>
+
+                <div class="emergency-card">
+                    <div class="emergency-icon">⚑</div>
+                    <h3>Fire Services</h3>
+                    <p>For fire-related emergencies.</p>
+                    <strong>101</strong>
+                    <a class="call-btn" href="tel:101">Call Now ↗</a>
+                </div>
+
+                <div class="emergency-card">
+                    <div class="emergency-icon">♧</div>
+                    <h3>Child Helpline</h3>
+                    <p>Help for children in distress or at risk.</p>
+                    <strong>1098</strong>
+                    <a class="call-btn" href="tel:1098">Call Now ↗</a>
+                </div>
+
+                <div class="emergency-card">
+                    <div class="emergency-icon">♡</div>
+                    <h3>Women Helpline</h3>
+                    <p>Assistance for women in distress.</p>
+                    <strong>181</strong>
+                    <a class="call-btn" href="tel:181">Call Now ↗</a>
+                </div>
+
+            </div>
+
+            <!-- INCIDENT REPORT -->
+            <div class="incident-panel">
+                <div class="incident-heading">
+                    <div>
+                        <h3>Report an Incident</h3>
+                        <p>Record an incident for this project demonstration.</p>
+                    </div>
+                    <span class="incident-symbol">!</span>
+                </div>
+
+                <form id="incidentForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="incidentType">Incident Type</label>
+                            <select id="incidentType" required>
+                                <option value="">Select incident type</option>
+                                <option>Medical Emergency</option>
+                                <option>Missing Person</option>
+                                <option>Lost Child</option>
+                                <option>Crowd Congestion</option>
+                                <option>Fire Emergency</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="incidentLocation">Location</label>
+                            <input
+                                type="text"
+                                id="incidentLocation"
+                                placeholder="Enter incident location"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="incidentDescription">Incident Description</label>
+                            <textarea
+                                id="incidentDescription"
+                                rows="4"
+                                placeholder="Describe what happened..."
+                                required
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Save Incident Report
+                    </button>
+
+                </form>
+
+                <div id="incidentMessage" class="incident-message" role="status"></div>
+
+                <div class="saved-reports">
+                    <div class="saved-reports-heading">
+                        <h4>Saved Demonstration Reports</h4>
+                        <span id="reportCount">0 reports</span>
+                    </div>
+                    <div id="incidentList">
+                        <p class="empty-reports">No reports saved yet.</p>
+                    </div>
+                </div>
+
+                <p class="data-note">
+                    Demonstration only: reports are saved in this browser on this device. They are not sent to emergency services or authorities. For a real emergency, call the relevant helpline.
+                </p>
+            </div>
+
+        </section>
+
+        <footer>
+            SMART KUMBH MELA CROWD MANAGEMENT SYSTEM
+            <span>Educational Project · 2026</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
